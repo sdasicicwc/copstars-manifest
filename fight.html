@@ -1,0 +1,148 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CPS — Combat formations</title><style>
+:root {
+  --bg: #0b101b;
+  --panel: #141c2b;
+  --gold: #d4af37;
+  --text: #f2f3f5;
+  --muted: #b2bac9;
+  --border: #354052;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans", sans-serif;
+  line-height: 1.75;
+}
+header {
+  text-align: center;
+  padding: 45px 18px 30px;
+  background: linear-gradient(180deg,#1c2639,#0b101b);
+}
+.logo {
+  width: 90px;
+  height: 90px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--gold);
+  box-shadow: 0 0 35px #d4af3725;
+}
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-top: 20px;
+}
+h1 {
+  font-size: clamp(27px,6vw,46px);
+  margin: 12px 0;
+  letter-spacing: 2px;
+}
+.subtitle {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+.languages {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+.languages button {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.languages button.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #342c19;
+}
+main {
+  max-width: 820px;
+  margin: auto;
+  padding: 20px 18px 65px;
+}
+.intro {
+  font-size: 16px;
+  padding: 22px 0;
+  white-space: pre-line;
+}
+.section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 24px;
+  margin: 18px 0;
+  border-radius: 8px;
+}
+.number {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+h2 {
+  color: var(--gold);
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+.section p {
+  margin: 0;
+  white-space: pre-line;
+}
+.closing {
+  text-align: center;
+  padding: 35px 15px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+.closing p { white-space: pre-line; text-align: left; }
+.closing h2 {
+  font-size: clamp(22px,5vw,32px);
+}
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+@media(max-width:600px) {
+  header { padding-top: 30px; }
+  .section { padding: 18px; }
+  .languages button { padding: 9px 11px; }
+}
+
+main{max-width:1000px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--gold)}td:nth-child(n+2):nth-child(-n+4),th:nth-child(n+2):nth-child(-n+4){text-align:center;white-space:nowrap}tbody tr:nth-child(even){background:#ffffff05}.bar{display:flex;height:30px;overflow:hidden;border-radius:6px;background:var(--bg);margin:10px 0}.bar span{display:grid;place-items:center;font-size:12px;font-weight:bold;color:white}.formation{padding:16px 0;border-bottom:1px solid var(--border)}.formation:last-child{border:0}.muted{color:var(--muted);font-size:13px}a{color:var(--gold)}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:12px 0} @media(max-width:600px){table{min-width:580px}main{padding:12px}.section{padding:14px}}</style></head><body><header>
+<div class="logo">CPS</div>
+<div class="eyebrow" id="allianceName">COPSTARS (CPS) ALLIANCE</div>
+<div class="subtitle">POLICE CHIEF • REGION 189</div>
+<h1 id="pageTitle">Боевые формации</h1>
+
+
+<div class="languages">
+<button data-lang="en">🇬🇧 EN</button>
+<button data-lang="ru">🇷🇺 RU</button>
+<button data-lang="tr">🇹🇷 TR</button>
+<button data-lang="ko">🇰🇷 KO</button>
+<button data-lang="de">🇩🇪 DE</button>
+<button data-lang="ja">🇯🇵 JA</button>
+<button data-lang="fr">🇫🇷 FR</button>
+</div>
+</header><main><a id="back" href="index.html">Манифест</a><section class="section"><div class="number">01</div><h2 id="tableTitle"></h2><div class="tablewrap"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div><p class="muted" id="note" style="margin-top:16px"></p></section><section class="section"><div class="number">02</div><h2 id="presetTitle"></h2><div id="presets"></div></section></main><footer>
+  COPSTARS (CPS) ALLIANCE • POLICE CHIEF<br/>
+  UNITY • STRENGTH • FAIRNESS
+</footer><script>const L={"ru": ["Боевые формации", "Общая таблица боевых формаций", "Пять рекомендуемых сохранённых формаций", "Война / событие", "Щитовики", "Мотоциклисты", "Стрелки", "Герои", "Манифест", "Стартовые рекомендации для тестирования, не официальные оптимальные формулы. Герои подобраны предварительно; сравните навыки операции и боевые отчёты. Для ловушки проверьте оба варианта.", "Ловушка — свой сбор|Ловушка — чужой сбор|Атака штаба игрока|Защита своего штаба|Массовая атака (сбор)|Подкрепление союзника|Захват тюрьмы|Удержание тюрьмы|Захват академии|Захват лаборатории|Защита академии / лаборатории|Война серверов (SvS)|Событие убийства войск (KE)|Тренировка альянса|Битва за нефтяные месторождения|Атака преступников на карте|Атака ресурсных плиток", "Универсальная атака|Оборона|Ловушка|Ловушка — альтернативная|Атакующая формация", "Андре|Скарлетт|Тони|Брук|Хикари / Виксен / Сиа — первыми|Брук или Леон — первым|Дмитрий, Рикс"], "en": ["Combat formations", "General combat formations", "Five recommended presets", "War / event", "Guards", "Bikers", "Marksmen", "Heroes", "Manifesto", "Starting recommendations for testing, not official optimal formulas. Hero choices are provisional; compare operation skills and battle reports. Test both trap ratios.", "Vault trap — own rally|Vault trap — joining|Attack player HQ|Defend own HQ|Mass attack (rally)|Reinforce ally|Capture prison|Hold prison|Capture academy|Capture laboratory|Defend academy / laboratory|Server war (SvS)|Kill event (KE)|Alliance training|Oilfield battle|Attack criminals on map|Attack resource tiles", "Universal attack|Defense|Vault trap|Vault trap — alternative|Offensive formation", "Andre|Scarlett|Tony|Brooke|Hikari / Vixen / Sea-ah first|Brooke or Leon first|Dmitry, Rix"], "tr": ["Savaş dizilimleri", "Genel savaş dizilimleri", "Önerilen beş dizilim", "Savaş / etkinlik", "Muhafızlar", "Motorcular", "Nişancılar", "Kahramanlar", "Manifesto", "Bunlar test için başlangıç önerileridir, resmi optimum oranlar değildir. Operasyon becerilerini ve savaş raporlarını karşılaştırın. Tuzakta iki oranı da deneyin.", "Tuzak — kendi rallin|Tuzak — katılım|Karargâha saldırı|Karargâh savunması|Toplu saldırı|Müttefike takviye|Hapishaneyi ele geçir|Hapishaneyi savun|Akademiyi ele geçir|Laboratuvarı ele geçir|Akademi / laboratuvar savunması|Sunucu savaşı (SvS)|Asker öldürme etkinliği (KE)|İttifak eğitimi|Petrol sahası savaşı|Haritadaki suçlulara saldırı|Kaynak alanına saldırı", "Genel saldırı|Savunma|Tuzak|Alternatif tuzak|Saldırı dizilimi", "Andre|Scarlett|Tony|Brooke|Hikari / Vixen / Sea-ah ilk sırada|Brooke veya Leon ilk sırada|Dmitry, Rix"], "ko": ["전투 편성", "전투 편성 종합표", "추천 편성 5가지", "전쟁 / 이벤트", "방패병", "바이커", "사수", "영웅", "선언문", "공식 최적 비율이 아닌 테스트용 추천입니다. 작전 스킬과 전투 보고서를 비교하고 함정에서는 두 비율을 모두 시험하세요.", "함정 — 집결 개설|함정 — 집결 참여|본부 공격|본부 방어|집결 공격|아군 지원|감옥 점령|감옥 방어|아카데미 점령|연구소 점령|아카데미 / 연구소 방어|서버전 (SvS)|킬 이벤트 (KE)|동맹 훈련|유전 전투|지도 범죄자 공격|자원 타일 공격", "일반 공격|방어|함정|함정 — 대안|공격 편성", "Andre|Scarlett|Tony|Brooke|Hikari / Vixen / Sea-ah 첫 슬롯|Brooke 또는 Leon 첫 슬롯|Dmitry, Rix"], "de": ["Kampfformationen", "Allgemeine Kampfformationen", "Fünf empfohlene Formationen", "Krieg / Ereignis", "Wachen", "Biker", "Schützen", "Helden", "Manifest", "Startempfehlungen zum Testen, keine offiziell optimalen Werte. Einsatzfähigkeiten und Kampfberichte vergleichen. Beide Fallenquoten testen.", "Falle — eigener Sammelangriff|Falle — Teilnahme|Hauptquartier angreifen|Hauptquartier verteidigen|Sammelangriff|Verbündete verstärken|Gefängnis erobern|Gefängnis halten|Akademie erobern|Labor erobern|Akademie / Labor verteidigen|Serverkrieg (SvS)|Kill-Event (KE)|Allianztraining|Ölfeldkampf|Kriminelle angreifen|Ressourcenfelder angreifen", "Universeller Angriff|Verteidigung|Falle|Falle — Alternative|Offensive Formation", "Andre|Scarlett|Tony|Brooke|Hikari / Vixen / Sea-ah zuerst|Brooke oder Leon zuerst|Dmitry, Rix"], "ja": ["戦闘編成", "戦闘編成一覧", "おすすめ編成5種", "戦争 / イベント", "盾兵", "バイカー", "射手", "英雄", "マニフェスト", "公式の最適値ではなく、検証用の推奨編成です。作戦スキルと戦闘報告を比較し、罠では両方の比率を試してください。", "罠 — 集結主催|罠 — 集結参加|本部攻撃|本部防衛|集結攻撃|味方への増援|刑務所占領|刑務所防衛|アカデミー占領|研究所占領|アカデミー / 研究所防衛|サーバー戦 (SvS)|キルイベント (KE)|同盟訓練|油田戦|犯罪者攻撃|資源タイル攻撃", "汎用攻撃|防衛|罠|罠 — 別編成|攻撃編成", "Andre|Scarlett|Tony|Brooke|Hikari / Vixen / Sea-ah を先頭に|Brooke または Leon を先頭に|Dmitry, Rix"], "fr": ["Formations de combat", "Tableau général des formations", "Cinq formations recommandées", "Guerre / événement", "Gardes", "Motards", "Tireurs", "Héros", "Manifeste", "Recommandations initiales à tester, non optimales officiellement. Comparez les compétences d’opération et les rapports de combat. Testez les deux ratios du piège.", "Piège — propre ralliement|Piège — participation|Attaque du QG|Défense du QG|Attaque groupée|Renfort allié|Capture de prison|Défense de prison|Capture d’académie|Capture de laboratoire|Défense académie / laboratoire|Guerre de serveurs (SvS)|Événement élimination (KE)|Entraînement alliance|Bataille pétrolière|Attaque de criminels|Attaque de cases de ressources", "Attaque universelle|Défense|Piège|Piège — alternative|Formation offensive", "Andre|Scarlett|Tony|Brooke|Hikari / Vixen / Sea-ah en premier|Brooke ou Leon en premier|Dmitry, Rix"]};const ratios=[[1,9,90],[1,9,90],[50,20,30],[60,20,20],[50,20,30],[60,20,20],[50,20,30],[60,20,20],[50,20,30],[50,20,30],[60,20,20],[50,20,30],[50,20,30],[50,20,30],[50,20,30],[40,20,40],[40,20,40]];const heroIds=[[0,1,2],[4],[3,1,2],[3,1,2],[0,1,2],[5],[0,1,2],[3,1,2],[0,1,2],[0,1,2],[3,1,2],[0,1,2],[0,1,2],[3,1,2],[3,1,2],[6],[0,1,2]];const presets=[[50,20,30],[60,20,20],[1,9,90],[10,20,70],[40,20,40]];const colors=['#6485b5','#b87929','#278654'];function render(lang){const t=L[lang]||L.en;document.documentElement.lang=lang;document.title='CPS — '+t[0];const $=id=>document.getElementById(id);$('pageTitle').textContent=t[0];$('tableTitle').textContent=t[1];$('presetTitle').textContent=t[2];$('back').textContent=t[8];$('note').textContent=t[9];const names=t[10].split('|'),pn=t[11].split('|'),heroes=t[12].split('|');const h=ids=>ids.map(i=>heroes[i]).join(', ');$('head').innerHTML=[t[3],...t.slice(4,8)].map((x,i)=>`<th scope="col">${i>0&&i<4?['🛡️','🏍️','🎯'][i-1]+' ':''}${x}</th>`).join('');$('rows').innerHTML=ratios.map((r,i)=>`<tr><td>${names[i]}</td>${r.map(x=>`<td>${x}%</td>`).join('')}<td>${h(heroIds[i])}</td></tr>`).join('');$('presets').innerHTML=presets.map((r,i)=>`<div class="formation"><strong>№${i+1}. ${pn[i]}</strong><div class="muted">${h(i<2?[3,1,2]:[0,1,2])}</div><div class="bar" role="img" aria-label="${r.join('/')}" >${r.map((x,j)=>`<span style="width:${x}%;background:${colors[j]}">${x>=9?x+'%':''}</span>`).join('')}</div><div class="muted">${r.map((x,j)=>t[4+j]+' '+x+'%').join(' · ')}</div></div>`).join('');document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});try{localStorage.setItem('cps-fight-lang',lang)}catch{}}let lang;try{lang=localStorage.getItem('cps-fight-lang')}catch{}lang=lang||navigator.language.slice(0,2);if(!L[lang])lang='en';document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>render(b.dataset.lang));render(lang);</script></body></html>
